@@ -1,3 +1,5 @@
+#uvicorn books:app --reload
+
 from fastapi import Body, FastAPI, HTTPException
 import typing
 
@@ -36,3 +38,9 @@ async def read_param_book(book_title: str):
 @app.get("/books/")
 async def read_category_by_query(category: str):
     return [book for book in BOOKS if book.get('category').casefold() == category.casefold()]
+
+# Using path and query parameters together
+# to search by author and category
+@app.get("/books/{book_author}/")
+async def read_author_category_by_query(book_author: str, category: str):
+    return [book for book in BOOKS if book.get('category').casefold() == category.casefold() and book.get('author').casefold() == book_author.casefold()]
